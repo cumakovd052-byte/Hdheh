@@ -1,0 +1,57 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.7'}
+      - name: Project
+        run: |
+          mkdir -p app/src/main/assets app/src/main/java/com/example/chess
+          cp chess.html app/src/main/assets/
+          cp MainActivity.java app/src/main/java/com/example/chess/
+          echo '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' | base64 -d > app/key.p12
+          cat > settings.gradle <<'END'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          END
+          cat > app/build.gradle <<'END'
+          plugins { id 'com.android.application' version '8.5.2' }
+          android {
+            namespace 'com.example.chess'
+            compileSdk 34
+            defaultConfig { applicationId 'com.example.chess'; minSdk 24; targetSdk 34; versionCode ((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int); versionName '1.0' }
+            signingConfigs { debug { storeFile file('key.p12'); storeType 'pkcs12'; storePassword 'android'; keyAlias 'chess'; keyPassword 'android' } }
+          }
+          END
+          cat > app/src/main/AndroidManifest.xml <<'END'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <application android:label="Шахматы" android:theme="@android:style/Theme.NoTitleBar">
+              <activity android:name=".MainActivity" android:exported="true"
+                  android:configChanges="orientation|screenSize|keyboardHidden">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          END
+          for f in icon.png icon.jpg icon.jpeg; do
+            if [ -f "$f" ]; then
+              mkdir -p app/src/main/res/drawable-nodpi
+              command -v convert || { sudo apt-get update && sudo apt-get install -y imagemagick; }
+              convert "$f" -resize 512x512^ -gravity center -extent 512x512 app/src/main/res/drawable-nodpi/icon.png
+              sed -i 's|<application |<application android:icon="@drawable/icon" |' app/src/main/AndroidManifest.xml
+              break
+            fi
+          done
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: {name: chess-apk, path: app/build/outputs/apk/debug/app-debug.apk}
